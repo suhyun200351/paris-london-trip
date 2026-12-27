@@ -576,7 +576,9 @@ html[data-mode="shared"] .backup{display:none}
     }).then(function () {
       window.firebase.initializeApp(CONFIG.firebase);
       var fs = window.firebase.firestore();
-      return fs.enablePersistence({ synchronizeTabs: true }).catch(function () {}).then(function () {
+      /* 이 기기에도 저장해 두어 오프라인에서 열리게 한다. 같은 브라우저에서 탭을 하나 더 열면 그 탭은
+         저장 없이 서버에 직접 연결된다. (탭끼리 저장소를 나눠 쓰면 둘째 탭이 '연결 확인 중'에 멈췄다.) */
+      return fs.enablePersistence().catch(function () {}).then(function () {
         var root = fs.collection('trips').doc(TRIP_ID);
         var db = {
           collection: function (name) {
