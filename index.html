@@ -45,7 +45,14 @@ body.ro .w{display:none!important}
 
 <style>
 .top{padding:14px 0 0}
-.doodles{display:block;width:100%;height:58px;margin:0 0 10px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.top-row{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.refresh{flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.refresh:hover{border-color:var(--accent);background:rgba(255,255,255,.13)}
+.refresh svg{width:21px;height:21px}
+.refresh.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:480px){.top-row .doodles{height:48px}}
+.doodles{display:block;flex:1 1 0;min-width:0;width:100%;height:58px;margin:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
 .doodles path{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .doodles .f{stroke:none}
 .d-pink{stroke:var(--c-pink)}.d-yellow{stroke:var(--c-yellow)}.d-teal{stroke:var(--c-teal)}.d-blue{stroke:var(--c-blue)}.d-lilac{stroke:var(--c-lilac)}
@@ -74,6 +81,7 @@ h1{font-family:var(--display);font-weight:800;letter-spacing:-.01em;font-size:cl
 </style>
 <header class="top">
   <div class="wrap">
+    <div class="top-row">
     <svg class="doodles" viewBox="0 0 788 58" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
       <defs><filter id="crayon" x="-2%" y="-25%" width="104%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3" result="g"/><feComposite in="d" in2="g" operator="in"/></filter></defs>
       <g filter="url(#crayon)">
@@ -92,6 +100,8 @@ h1{font-family:var(--display);font-weight:800;letter-spacing:-.01em;font-size:cl
         <path class="d-lilac" d="M738.0 12.0L749.0 36.0L760.0 12.0L771.0 36.0L782.0 12.0"/>
       </g>
     </svg>
+    <button type="button" class="refresh" id="refresh" aria-label="새로고침" title="새로고침"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.900"/><path d="M20 4v5h-5"/></svg></button>
+    </div>
     <p class="eyebrow">2027년 1월 18일(월) – 26일(화) · 파리 5박, 런던 3박</p>
     <h1>파리·런던 여행 일정표</h1>
     <p class="lede" id="lede">일정과 정산을 탭으로 나눠 봐요.</p>
@@ -112,10 +122,14 @@ h1{font-family:var(--display);font-weight:800;letter-spacing:-.01em;font-size:cl
 .daynav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:9px;padding-bottom:9px}
 .navbtn{font:inherit;flex:0 0 auto;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:5px 12px;cursor:pointer;line-height:1.3}
 .navbtn:hover{border-color:var(--accent)}
+.navbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.navbtn[aria-pressed="true"] b{color:var(--accent)}
+/* 고른 날 하루(또는 체크리스트)만 보인다 */
+.day:not(.cur),.checks:not(.cur){display:none}
 .navbtn b{display:block;font-weight:600;font-variant-numeric:tabular-nums}
 .navbtn small{display:block;color:var(--muted);font-size:.76rem;font-variant-numeric:tabular-nums}
 </style>
-<nav class="daynav" aria-label="날짜 바로가기">
+<nav class="daynav" aria-label="날짜 고르기">
   <div class="wrap">
     <button type="button" class="navbtn" data-go="day-2027-01-18"><b>1/18 월</b><small data-count="2027-01-18">–</small></button>
     <button type="button" class="navbtn" data-go="day-2027-01-19"><b>1/19 화</b><small data-count="2027-01-19">–</small></button>
@@ -131,7 +145,7 @@ h1{font-family:var(--display);font-weight:800;letter-spacing:-.01em;font-size:cl
 </nav>
 
 <style>
-.day{display:grid;grid-template-columns:128px minmax(0,1fr);gap:22px;padding:26px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.day{display:grid;grid-template-columns:128px minmax(0,1fr);gap:22px;padding:26px 0 60px}
 .rail .dnum{font-family:var(--display);font-weight:800;color:var(--accent);font-size:2.2rem;line-height:1;font-variant-numeric:tabular-nums}
 .rail .dow{color:var(--muted);font-weight:500;margin-top:2px}
 .rail .city{display:inline-block;margin-top:8px;padding:1px 9px;border-radius:999px;font-size:.76rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
@@ -1585,11 +1599,39 @@ html[data-mode="shared"] .backup{display:none}
   }
 
   /* ---------- 시작 ---------- */
-  document.querySelectorAll('.navbtn').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var target = document.getElementById(b.dataset.go);
-      if (target) target.scrollIntoView({ block: 'start' });
+  /* 날짜 탭: 고른 날 하루만 보여 준다. 마지막으로 본 날을 기억하고, 여행 중에는 오늘을 먼저 연다. */
+  var navBtns = Array.prototype.slice.call(document.querySelectorAll('.navbtn'));
+  var DAY_KEYS = navBtns.map(function (b) { return b.dataset.go; });
+  function showDay(key, fromUser) {
+    if (DAY_KEYS.indexOf(key) < 0) key = DAY_KEYS[0];
+    document.querySelectorAll('.day, .checks').forEach(function (sec) { sec.classList.toggle('cur', sec.id === key); });
+    navBtns.forEach(function (b) {
+      var on = b.dataset.go === key;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) {
+        var box = b.parentElement;
+        box.scrollLeft += b.getBoundingClientRect().left - box.getBoundingClientRect().left - (box.clientWidth - b.offsetWidth) / 2;
+      }
     });
+    try { window.localStorage.setItem('trip-day', key); } catch (e) {}
+    if (fromUser) {
+      /* 아래로 내려가 있었다면, 새로 고른 날의 맨 위(날짜 줄 바로 아래)부터 보이게 올린다. */
+      var top = document.querySelector('.top').getBoundingClientRect().bottom + window.scrollY;
+      if (window.scrollY > top) window.scrollTo(0, top);
+    }
+  }
+  navBtns.forEach(function (b) {
+    b.addEventListener('click', function () { showDay(b.dataset.go, true); });
+  });
+  (function () {
+    var saved = '';
+    try { saved = window.localStorage.getItem('trip-day') || ''; } catch (e) {}
+    var today = 'day-' + todayText();
+    showDay(DAY_KEYS.indexOf(today) >= 0 ? today : saved, false);
+  })();
+  document.getElementById('refresh').addEventListener('click', function () {
+    this.classList.add('spin');
+    window.location.reload();
   });
   document.querySelectorAll('.add-btn').forEach(function (b) {
     b.addEventListener('click', function () { openAdd(b.parentElement, b.dataset.day); });
