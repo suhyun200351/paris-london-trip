@@ -1,5 +1,5 @@
 /* 한 번 연 뒤에는 인터넷 없이도 앱 화면이 열리게 한다. 파일을 고쳐 올릴 때는 아래 버전 숫자를 올린다. */
-var CACHE = 'trip-v3';
+var CACHE = 'trip-v4';
 var SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
