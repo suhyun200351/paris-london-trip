@@ -556,7 +556,14 @@ html[data-mode="shared"] .backup{display:none}
       return fs.enablePersistence({ synchronizeTabs: true }).catch(function () {}).then(function () {
         var root = fs.collection('trips').doc(TRIP_ID);
         var db = {
-          collection: function (name) { return root.collection(name); },
+          collection: function (name) {
+            var col = root.collection(name);
+            return {
+              doc: function (id) { return id ? col.doc(id) : col.doc(); },
+              /* 내용이 그대로여도 서버와 맞춰진 순간을 알려 달라고 한다. 안 그러면 '연결 확인 중'에서 안 넘어간다. */
+              onSnapshot: function (next, err) { return col.onSnapshot({ includeMetadataChanges: true }, next, err); }
+            };
+          },
           doc: function (path) { var i = path.indexOf('/'); return root.collection(path.slice(0, i)).doc(path.slice(i + 1)); }
         };
         /* 처음 여는 사람이 기본 일정을 넣는다. 확인을 못 해도(오프라인 등) 화면은 연다. */
