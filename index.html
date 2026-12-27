@@ -6,8 +6,7 @@
 <title>파리·런던 여행</title>
 <meta name="description" content="파리·런던 여행 일정, 예약 체크리스트, 정산">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#d6ebf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1c2e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#d6ebf8">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,14 +15,12 @@
 <meta name="apple-mobile-web-app-title" content="파리·런던">
 <style>
 /* 배치: 한 줄 폭의 세로 시간표. 왼쪽에 날짜 레일, 오른쪽에 일정 목록. 일정 종류는 색 칩으로 구분한다. */
-:root{--bg:#d6ebf8;--surface:#ffffff;--ink:#15304f;--muted:#3f5a76;--line:#a3c8e0;--accent:#1f5fb5;--accent-ink:#ffffff;--accent-soft:#eaf4fd;
+/* 기기가 어두운 모드여도 하늘색 테마를 쓴다 */
+:root{color-scheme:light;--bg:#d6ebf8;--surface:#ffffff;--ink:#15304f;--muted:#3f5a76;--line:#a3c8e0;--accent:#1f5fb5;--accent-ink:#ffffff;--accent-soft:#eaf4fd;
 --ok:#17633d;--ok-bg:#d9f2e3;--warn:#7d4a00;--warn-bg:#fdf0cf;--danger:#ab231c;--danger-bg:#fde3e1;
 --k-see:#5a3bb0;--k-see-bg:#ece5fb;--k-food:#8a4b00;--k-food-bg:#fdf0cf;--k-photo:#17633d;--k-photo-bg:#d9f2e3;--k-shop:#a02a62;--k-shop-bg:#fde1ee;--k-move:#3f5a76;--k-move-bg:#e3eef7;
 /* 크레용 낙서 색 */--c-pink:#e56fa6;--c-yellow:#eebb2f;--c-teal:#4fb9c4;--c-blue:#5b84d6;--c-lilac:#b79adb;
 /* 제목도 본문과 같은 고딕체를 쓴다 */--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--display:var(--body)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1c2e;--surface:#17283f;--ink:#e8f0fa;--muted:#a3b8d0;--line:#2c4362;--accent:#8fc6ff;--accent-ink:#0b1626;--accent-soft:#1d3558;
---ok:#7fd8aa;--ok-bg:#143527;--warn:#f2c56f;--warn-bg:#3b2e12;--danger:#ff9d94;--danger-bg:#42211e;
---k-see:#c2b3ff;--k-see-bg:#2c2556;--k-food:#f2c56f;--k-food-bg:#3b2e12;--k-photo:#7fd8aa;--k-photo-bg:#143527;--k-shop:#ff9fc6;--k-shop-bg:#451c30;--k-move:#b5c6da;--k-move-bg:#273950}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0f1c2e;--surface:#17283f;--ink:#e8f0fa;--muted:#a3b8d0;--line:#2c4362;--accent:#8fc6ff;--accent-ink:#0b1626;--accent-soft:#1d3558;
 --ok:#7fd8aa;--ok-bg:#143527;--warn:#f2c56f;--warn-bg:#3b2e12;--danger:#ff9d94;--danger-bg:#42211e;
 --k-see:#c2b3ff;--k-see-bg:#2c2556;--k-food:#f2c56f;--k-food-bg:#3b2e12;--k-photo:#7fd8aa;--k-photo-bg:#143527;--k-shop:#ff9fc6;--k-shop-bg:#451c30;--k-move:#b5c6da;--k-move-bg:#273950}
